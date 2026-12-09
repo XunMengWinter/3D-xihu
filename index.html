@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>西湖 · 实时 3D 探索</title>
+    <meta name="description" content="可实时探索的杭州西湖 3D 场景：白堤、苏堤、南山路、雷峰塔等 landmarks，支持昼夜与天气切换。" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels"></div>
+    <div id="ui"></div>
+    <div id="loading">
+      <div class="loading-inner">
+        <div class="loading-title">西湖</div>
+        <div class="loading-sub">正在载入地形与地理数据…</div>
+        <div class="loading-bar"><div id="loading-fill"></div></div>
+        <div id="loading-text">0%</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

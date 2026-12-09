@@ -1,0 +1,30 @@
+{
+  "name": "xihu-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "杭州西湖实时探索 3D 网页（three.js + 真实地理数据）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "data:fetch": "node scripts/fetch-osm.mjs && node scripts/fetch-osm-extra.mjs && node scripts/fetch-dem.mjs",
+    "data:bake": "node scripts/bake.mjs",
+    "data:check": "node scripts/check-data.mjs",
+    "test": "vitest run",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

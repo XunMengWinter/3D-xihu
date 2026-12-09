@@ -1,0 +1,32 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 构建期原始数据缓存（体积大，由 scripts/fetch-*.mjs 重新抓取）
+data-cache/
+
+# verify.mjs 的端到端验证输出（截图与 report.json）
+verification/
+
+# 本地配置与凭据（不要提交）
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+credentials.json
+
+# 日志与系统文件
+*.log
+npm-debug.log*
+.DS_Store
+
+# 编辑器 / IDE
+.idea/
+.vscode/

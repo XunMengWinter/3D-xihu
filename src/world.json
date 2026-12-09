@@ -1,0 +1,14 @@
+{
+  "lat0": 30.2375,
+  "lon0": 120.1325,
+  "size": 10500,
+  "mPerDegLat": 110574,
+  "mPerDegLonBase": 111320,
+  "terrainN": 1025,
+  "coarseSegments": 512,
+  "patchSubdiv": 6,
+  "landcoverN": 2048,
+  "sdfN": 2048,
+  "minimapN": 1024,
+  "sdfRange": 40
+}

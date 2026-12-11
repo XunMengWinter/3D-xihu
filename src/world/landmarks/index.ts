@@ -182,14 +182,6 @@ export function createLandmarks(data: WorldData, hf: HeightField): LandmarkSyste
   }
 
   // ── 园景 ──
-  at('pinghuqiuyue', 0, 0, 0, (g) => {
-    g.box(0, -3, 5, 20, 3.9, 18, 0, { color: C.stone, aGlow: 0 });
-    const h = geo();
-    hall(h, { w: 10, d: 5.5, wallH: 3.4, rise: 2.3, baseH: 0.9, wall: C.white, roof: C.tileGreen, glow: 0.45 });
-    g.append(h, new THREE.Matrix4().makeTranslation(0, 0, 2));
-  }, wl);
-  place('yubeiting', 862, -1872, 0, (g) => stelePavilion(g, 2.6));
-  at('louwailou', 0, 0, 0, (g) => hall(g, { w: 26, d: 12, wallH: 7, rise: 3.6, wall: C.white, roof: C.tileGreen, glow: 0.5, levels: 2 }));
   at('huagangguanyu', 0, 0, 0, (g) => pavilion(g, { sides: 4, r: 4.2, colH: 3.6, rise: 3, double: true, rail: true, glow: 0.4 }));
   at('huagangguanyu', -22, 10, 0, (g) => hall(g, { w: 16, d: 9, wallH: 4.2, rise: 2.8, wall: C.white, roof: C.tile, glow: 0.3 }));
   at('liulangwenying', 0, 0, 0, (g) => pavilion(g, { sides: 6, r: 3.6, colH: 3.4, rise: 2.8, double: true, rail: true, glow: 0.4 }));
@@ -258,45 +250,7 @@ export function createLandmarks(data: WorldData, hf: HeightField): LandmarkSyste
     }
   }
 
-  // ── 堤桥碑亭 ──
-  {
-    const b = data.bridges.find((q) => q.name === '断桥');
-    if (b) {
-      const p0 = b.pts[0];
-      const p1 = b.pts[b.pts.length - 1];
-      const east = p0[0] > p1[0] ? p0 : p1;
-      const west = p0[0] > p1[0] ? p1 : p0;
-      const dx = east[0] - west[0];
-      const dz = east[1] - west[1];
-      const len = Math.hypot(dx, dz) || 1;
-      const tx = dx / len;
-      const tz = dz / len;
-      // 北侧法线（z 分量取负）
-      let nx = -tz;
-      let nz = tx;
-      if (nz > 0) {
-        nx = -nx;
-        nz = -nz;
-      }
-      // 断桥残雪御碑亭：六角攒尖顶木构亭，通高约 4.6 m，位于断桥东端北侧
-      search: for (let d = 8; d <= 44; d += 4)
-        for (const off of [10, 13, 8])
-          if (
-            place('duanqiao-stele', east[0] + tx * d + nx * off, east[1] + tz * d + nz * off, 0, (g) => {
-              pavilion(g, { sides: 6, r: 1.9, colH: 2.2, rise: 1.5, baseH: 0.5, glow: 0.3 });
-              stele(g, 0, 0.5, 0, 1.8);
-            })
-          )
-            break search;
-    }
-  }
   place('sudi-stele', 70, -955, 0, (g) => stelePavilion(g, 2.8));
-
-  // ── 孤山（相对位置为近似） ──
-  place('zhejiang-museum', 232, -1712, 0, (g) => hall(g, { w: 26, d: 13, wallH: 6.5, rise: 3.8, wall: C.white, roof: C.tile, glow: 0.3, levels: 2 }));
-  place('xiling-yinshe', 225, -1745, 0, (g) => pavilion(g, { sides: 6, r: 3.2, colH: 3.2, rise: 2.6, glow: 0.3 }));
-  place('xiling-hall', 250, -1745, 0, (g) => hall(g, { w: 11, d: 7, wallH: 3.8, rise: 2.4, wall: C.white, roof: C.tile, glow: 0.25 }));
-  place('zhongshan-paifang', -46, -2182, 0, (g) => paifang(g, 12, 7.5, C.stoneLight, C.tile));
 
   // ── 山峦与村落 ──
   place('jianghu-huiguan', 2296, 189, 0, (g) => pavilion(g, { sides: 6, r: 4.5, colH: 3.8, rise: 3.2, double: true, rail: true, glow: 0.4 }));

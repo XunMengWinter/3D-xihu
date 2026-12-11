@@ -18,6 +18,7 @@ import { createRoads } from './world/roads';
 import { createBuildings } from './world/buildings';
 import { createVegetation } from './world/vegetation';
 import { createLandmarks } from './world/landmarks';
+import { createHeritage } from './world/heritage';
 import { UI } from './ui/index';
 
 async function boot(): Promise<void> {
@@ -75,7 +76,9 @@ async function boot(): Promise<void> {
   progress(0.92, '铺设道路与建筑');
   const roads = createRoads(data, hf);
   scene.add(roads.group);
-  const buildings = createBuildings(data, hf, roads.elevatedPts);
+  const heritage = createHeritage(data, hf);
+  scene.add(heritage.group);
+  const buildings = createBuildings(data, hf, roads.elevatedPts, heritage.taken);
   scene.add(buildings.group);
   const landmarks = createLandmarks(data, hf);
   scene.add(landmarks.group);
@@ -252,7 +255,7 @@ async function boot(): Promise<void> {
   }
   requestAnimationFrame(frame);
 
-  (window as unknown as Record<string, unknown>).__xihu = { app, data, hf, env, renderer, scene, camera, controller, applyQuality, roads, buildings, landmarks, vegetation, setHour: app.setHour, setWeather: app.setWeather, flyToLandmark: app.flyToLandmark, getQuality: () => qualityName };
+  (window as unknown as Record<string, unknown>).__xihu = { app, data, hf, env, renderer, scene, camera, controller, applyQuality, roads, buildings, landmarks, heritage, vegetation, setHour: app.setHour, setWeather: app.setWeather, flyToLandmark: app.flyToLandmark, getQuality: () => qualityName };
 }
 
 boot().catch((err) => {

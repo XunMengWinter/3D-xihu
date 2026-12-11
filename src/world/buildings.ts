@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { LAYER_NO_REFLECT } from '../config';
-import type { WorldData } from '../data/loader';
+import type { Building, WorldData } from '../data/loader';
 import type { HeightField } from './heightfield';
 import { U } from './uniforms';
 import { inject, GLSL_NOISE } from './materials';
@@ -161,8 +161,11 @@ export interface BuildingSystem {
   count: number;
 }
 
-/** 建筑体块：白墙黛瓦坡屋顶（景区）/ 现代立面窗格 / 玻璃幕墙，夜间窗灯。 */
-export function createBuildings(data: WorldData, hf: HeightField, elevatedPts: Float32Array): BuildingSystem {
+/**
+ * 建筑体块：白墙黛瓦坡屋顶（景区）/ 现代立面窗格 / 玻璃幕墙，夜间窗灯。
+ * skip：已被历史建筑系统接管的轮廓（见 heritage/index.ts），不再重复渲染。
+ */
+export function createBuildings(data: WorldData, hf: HeightField, elevatedPts: Float32Array, skip?: Set<Building>): BuildingSystem {
   const group = new THREE.Group();
   group.name = 'buildings';
   const material = createBuildingMaterial();
@@ -191,6 +194,7 @@ export function createBuildings(data: WorldData, hf: HeightField, elevatedPts: F
 
   let count = 0;
   for (const b of data.buildings) {
+    if (skip && skip.has(b)) continue;
     const pts = b.pts;
     let n = pts.length / 2;
     if (n >= 2 && Math.hypot(pts[0] - pts[(n - 1) * 2], pts[1] - pts[(n - 1) * 2 + 1]) < 0.2) n--;
